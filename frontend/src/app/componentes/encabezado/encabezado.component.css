@@ -1,0 +1,156 @@
+.encabezado {
+  background: rgba(10, 10, 26, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--azul-electrico);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.navegacion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+}
+
+.logo {
+  cursor: pointer;
+}
+
+.logo h1 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin: 0;
+}
+
+.logo-azul {
+  color: var(--azul-electrico);
+  text-shadow: 0 0 20px rgba(0, 102, 255, 0.8);
+}
+
+.logo-dorado {
+  color: var(--dorado);
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+}
+
+.buscador {
+  display: flex;
+  gap: 10px;
+  flex: 1;
+  max-width: 500px;
+  margin: 0 40px;
+}
+
+.input-busqueda {
+  flex: 1;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  color: var(--blanco);
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.input-busqueda:focus {
+  outline: none;
+  border-color: var(--azul-electrico);
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 20px rgba(0, 102, 255, 0.3);
+}
+
+.input-busqueda::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.btn-buscar {
+  padding: 12px 20px;
+  background: var(--azul-electrico);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+
+.btn-buscar:hover {
+  background: var(--azul-oscuro);
+  transform: scale(1.05);
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.menu a {
+  color: var(--blanco);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.menu a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--dorado);
+  transition: width 0.3s ease;
+}
+
+.menu a:hover::after,
+.menu a.activo::after {
+  width: 100%;
+}
+
+.menu a:hover {
+  color: var(--azul-electrico);
+}
+
+.menu a.activo {
+  color: var(--dorado);
+}
+
+.btn-primario {
+  background: linear-gradient(135deg, var(--azul-electrico), var(--azul-oscuro));
+  color: var(--blanco);
+  padding: 12px 30px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 102, 255, 0.3);
+}
+
+.btn-primario:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 102, 255, 0.5);
+}
+
+@media (max-width: 768px) {
+  .navegacion {
+    flex-wrap: wrap;
+  }
+  
+  .buscador {
+    order: 3;
+    width: 100%;
+    margin: 20px 0 0 0;
+    max-width: none;
+  }
+}
